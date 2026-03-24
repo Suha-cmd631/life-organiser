@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Favorite Activities | EnergyFlow</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/activities.css">
+</head>
+<body>
+
+<!-- Progress -->
+<div class="progress-wrapper">
+  <span>Step 6 of 7</span>
+  <span>86%</span>
+</div>
+
+<div class="progress-bar">
+  <div class="progress-fill"></div>
+</div>
+
+<!-- Card -->
+<div class="container">
+
+  <div class="icon">✨</div>
+
+  <h1>Favorite Activities</h1>
+  <p class="subtitle">Select activities you enjoy (pick at least 3)</p>
+
+  <!-- Activities Grid -->
+  <div class="activities" id="activities">
+
+    <button class="activity">🏃 Exercise</button>
+    <button class="activity">🧘 Meditation</button>
+    <button class="activity">📚 Reading</button>
+    <button class="activity">🎨 Creative Work</button>
+    <button class="activity">👥 Socializing</button>
+    <button class="activity">🎓 Learning</button>
+    <button class="activity">🌲 Nature</button>
+    <button class="activity">🎵 Music</button>
+
+  </div>
+
+  <p class="count" id="countText">0 selected (select at least 3)</p>
+
+  <!-- Buttons -->
+  <div class="btn-row">
+    <button class="back-btn" onclick="history.back()">← Back</button>
+    <button class="next-btn" id="continueBtn" disabled>Continue →</button>
+  </div>
+
+</div>
+
+<script>
+const buttons = document.querySelectorAll(".activity");
+const countText = document.getElementById("countText");
+const continueBtn = document.getElementById("continueBtn");
+
+let selected = [];
+
+buttons.forEach(btn => {
+  btn.addEventListener("click", () => {
+
+    btn.classList.toggle("active");
+
+    const value = btn.innerText.trim();
+
+    if (selected.includes(value)) {
+      selected = selected.filter(v => v !== value);
+    } else {
+      selected.push(value);
+    }
+
+    // update count text
+    countText.innerText = `${selected.length} selected (select at least 3)`;
+
+    // enable continue only if >=3
+    continueBtn.disabled = selected.length < 3;
+
+    // store temporarily
+    localStorage.setItem("activities", JSON.stringify(selected));
+  });
+});
+
+continueBtn.addEventListener("click", () => {
+  window.location.href = "goal.html"; // next step
+});
+</script>
+
+</body>
+</html>

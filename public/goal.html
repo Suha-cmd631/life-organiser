@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Goals | EnergyFlow</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/goal.css">
+</head>
+<body>
+
+<!-- Progress -->
+<div class="progress-wrapper">
+  <span>Step 7 of 7</span>
+  <span>100%</span>
+</div>
+
+<div class="progress-bar">
+  <div class="progress-fill"></div>
+</div>
+
+<!-- Card -->
+<div class="container">
+
+  <div class="icon">🎯</div>
+
+  <h1>Daily Goals</h1>
+  <p class="subtitle">Set your daily task target</p>
+
+  <!-- Number -->
+  <div class="goal-number" id="goalNumber">5</div>
+  <p class="goal-text">tasks per day</p>
+
+  <!-- Slider -->
+  <input
+    type="range"
+    min="1"
+    max="15"
+    value="5"
+    id="goalSlider"
+    oninput="updateGoal(this.value)"
+  />
+
+  <div class="range-labels">
+    <span>Light (1)</span>
+    <span>Intensive (15)</span>
+  </div>
+
+  <!-- Buttons -->
+  <div class="btn-row">
+    <button class="back-btn" onclick="history.back()">← Back</button>
+    <button class="next-btn" id="finishBtn">Complete Setup ✨</button>
+  </div>
+
+</div>
+
+<script>
+const slider = document.getElementById("goalSlider");
+const number = document.getElementById("goalNumber");
+const finishBtn = document.getElementById("finishBtn");
+function updateGoal(val) {
+    number.innerText = val;
+    const percent = (val / slider.max) * 100;
+
+  slider.style.background =`linear-gradient(to right, #f69943 ${percent}%, #12cfb2 ${percent}%)`;
+
+  localStorage.setItem("dailyGoal", val);
+    // const slider = document.querySelector('input[type="range"]');
+    // slider.style.background = `linear-gradient(to right, #f69943 ${val}%, #12cfb2 ${val}%)`;
+}
+
+/* update number live */
+slider.addEventListener("input", () => {
+  number.innerText = slider.value;
+
+  /* save temporarily */
+  localStorage.setItem("dailyGoal", slider.value);
+   updateGoal(slider.value);
+});
+updateGoal(slider.value);
+/* finish onboarding */
+finishBtn.addEventListener("click", async () => {
+    const data=[
+        {
+            email:localStorage.getItem("email"),
+            name:localStorage.getItem("name"),
+            energy:localStorage.getItem("energy"),
+            personality:localStorage.getItem("personality"),
+            workstyle:localStorage.getItem("workstyle"),
+            mood:localStorage.getItem("mood"),
+            activities:localStorage.getItem("activities"),
+            daily_goal:localStorage.getItem("dailyGoal")
+        }
+    ]
+    await fetch("/onboarding",{
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(data)
+    });
+
+  window.location.href = "dashboard.html";
+});
+</script>
+
+</body>
+</html>

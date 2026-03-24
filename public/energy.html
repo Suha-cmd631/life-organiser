@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Energy Level | EnergyFlow</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/energy.css">
+</head>
+<body>
+
+<!-- Progress -->
+<div class="progress-wrapper">
+  <span>Step 2 of 7</span>
+  <span>28%</span>
+</div>
+<div class="progress-bar">
+  <div class="progress-fill"></div>
+</div>
+
+<!-- Card -->
+<div class="card">
+
+  <div class="icon">⚡</div>
+
+  <h1>How’s your energy today?</h1>
+  <p class="subtitle">
+    This helps us suggest tasks that match how you feel right now
+  </p>
+
+  <div class="energy-value ">
+  <span id="energyNum">50</span><span id="energyUnit">%</span>
+  </div>
+
+  <input 
+    type="range" 
+    min="0" 
+    max="100" 
+    value="50" 
+    oninput="updateEnergy(this.value)"
+  >
+
+  <div class="labels">
+    <span>Low</span>
+    <span>High</span>
+  </div>
+  <div class="btn-group">
+    <button class="back-btn" onclick="window.location.href='welcome.html'"> ← Back</button>
+    <button class="main-btn" onclick="goNext()">Continue →</button>
+  </div>
+</div>
+
+<script>
+  function updateEnergy(val) {
+    document.getElementById("energyNum").innerText = val;
+    const slider = document.querySelector('input[type="range"]');
+    slider.style.background = `linear-gradient(to right, #f69943 ${val}%, #12cfb2 ${val}%)`;
+  }
+
+  function goNext() {
+    window.location.href = "personality.html";
+  }
+</script>
+
+</body>
+</html>

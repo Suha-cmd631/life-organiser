@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Energia — Energy Dashboard</title>
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-brand">
+    <div class="brand-icon"><i class="fa-solid fa-bolt"></i></div>
+    <div>
+      <div class="brand-name">Energia</div>
+      <div class="brand-greeting" id="greeting">Good morning, sd</div>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <button class="icon-btn"><i class="fa-solid fa-bell"></i><span class="notif-dot"></span></button>
+    <button class="icon-btn"><i class="fa-solid fa-gear"></i></button>
+    <div class="avatar">S</div>
+  </div>
+</header>
+
+<!-- DASHBOARD GRID -->
+<main class="dashboard">
+
+  <!-- STATS ROW -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-icon-wrap si-orange"><i class="fa-solid fa-bullseye"></i></div>
+      <div class="stat-value" id="stat-tasks">1/5</div>
+      <div class="stat-label">tasks done</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon-wrap si-olive"><i class="fa-solid fa-fire-flame-curved"></i></div>
+      <div class="stat-value">7</div>
+      <div class="stat-label">days</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon-wrap si-teal"><i class="fa-solid fa-chart-line"></i></div>
+      <div class="stat-value" id="stat-pct">68%</div>
+      <div class="stat-label">completed</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon-wrap si-purple"><i class="fa-solid fa-trophy"></i></div>
+      <div class="stat-value">12</div>
+      <div class="stat-label">Energy Master</div>
+    </div>
+  </div>
+
+  <!-- LEFT COLUMN -->
+  <aside class="left-col">
+
+    <!-- Energy Card -->
+    <div class="card energy-card" id="energy-card">
+      <div class="energy-card-header">
+        <span class="card-title">Your Energy</span>
+        <div class="energy-mode-btn" id="energy-mode-btn">
+          <i class="fa-solid fa-sun" id="energy-mode-icon"></i>
+        </div>
+      </div>
+      <div class="energy-prog-bg">
+        <div class="energy-prog-fill" id="energy-fill"></div>
+      </div>
+      <input type="range" class="energy-slider" id="energy-slider" min="0" max="100" value="72" />
+      <div class="energy-footer">
+        <span class="energy-label-text" id="energy-label">Good Energy</span>
+        <span class="energy-pct-text" id="energy-pct">72%</span>
+      </div>
+    </div>
+
+    <!-- Coins Card -->
+    <div class="card">
+      <div class="coins-card-header">
+        <span class="card-title">Energy Coins</span>
+        <div class="coins-icon-wrap"><i class="fa-solid fa-coins"></i></div>
+      </div>
+      <div>
+        <span class="coins-amount" id="coins-num">2,847</span>
+        <span class="coins-unit">coins</span>
+      </div>
+      <div><span class="coins-badge"><i class="fa-solid fa-arrow-trend-up"></i>+125 today</span></div>
+    </div>
+
+    <!-- Personality Card -->
+    <div class="card">
+      <div class="personality-card-header">
+        <span class="card-title">Personality</span>
+        <div class="personality-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+      </div>
+      <div class="personality-track">
+        <div class="personality-thumb"></div>
+      </div>
+      <div class="personality-labels">
+        <span><i class="fa-solid fa-user"></i>&ensp;Introvert</span>
+        <span class="active">Ambivert</span>
+        <span>Extrovert&ensp;<i class="fa-solid fa-users"></i></span>
+      </div>
+      <p class="personality-note">AI uses this to suggest activities that match your social energy</p>
+    </div>
+
+  </aside>
+
+  <!-- MIDDLE COLUMN -->
+  <section class="mid-col">
+    <div class="card tasks-card">
+      <div class="tasks-header">
+        <span class="tasks-title">Today's Tasks</span>
+        <button class="add-btn" id="open-modal">
+          <i class="fa-solid fa-plus"></i> Add Task
+        </button>
+      </div>
+      <div class="tasks-list" id="tasks-list"></div>
+    </div>
+  </section>
+
+  <!-- RIGHT COLUMN -->
+  <aside class="right-col">
+
+    <!-- Energy Flow Chart -->
+    <div class="card chart-card">
+      <div class="chart-title">Today's Energy Flow</div>
+      <div class="chart-wrap" id="chart-wrap">
+        <canvas id="energy-chart" height="130"></canvas>
+        <div class="chart-tooltip" id="chart-tooltip"></div>
+      </div>
+      <div class="chart-xaxis">
+        <span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span>
+      </div>
+      <div class="chart-legend">
+        <div class="leg-item"><span class="leg-dot" style="background:#fb923c"></span>High</div>
+        <div class="leg-item"><span class="leg-dot" style="background:#bef264"></span>Medium</div>
+        <div class="leg-item"><span class="leg-dot" style="background:#22d3ee"></span>Low</div>
+        <div class="leg-item"><span class="leg-dot" style="background:#c4b5fd"></span>Rest</div>
+      </div>
+    </div>
+
+    <!-- AI Suggestions -->
+    <div class="card">
+      <div class="ai-card-header">
+        <div class="ai-brain-icon"><i class="fa-solid fa-brain"></i></div>
+        <div>
+          <div class="ai-card-title">AI Suggestions</div>
+        </div>
+      </div>
+      <div class="ai-card-sub">Based on your energy &amp; personality</div>
+      <div id="suggestions-list"></div>
+    </div>
+
+  </aside>
+
+</main>
+
+<!-- ADD TASK MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">Add New Task</span>
+      <button class="modal-close" id="close-modal"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="f-group">
+      <label class="f-label">Task Name</label>
+      <input type="text" class="f-input" id="new-name" placeholder="e.g. Morning run…" />
+    </div>
+    <div class="f-row">
+      <div class="f-group">
+        <label class="f-label">Duration</label>
+        <input type="text" class="f-input" id="new-dur" placeholder="e.g. 30 min" />
+      </div>
+      <div class="f-group">
+        <label class="f-label">Category</label>
+        <select class="f-select" id="new-cat">
+          <option>Work</option><option>Wellness</option>
+          <option>Health</option><option>Learning</option>
+          <option>Lifestyle</option><option>Creative</option>
+        </select>
+      </div>
+    </div>
+    <div class="f-group">
+      <label class="f-label">Energy Required</label>
+      <select class="f-select" id="new-energy">
+        <option value="1">Low (1 dot)</option>
+        <option value="2" selected>Medium (2 dots)</option>
+        <option value="3">High (3 dots)</option>
+      </select>
+    </div>
+    <button class="modal-btn" id="submit-task">Add Task</button>
+  </div>
+</div>
+
+<script>
+/* ======================================================
+   DATA
+====================================================== */
+const tasks = [
+  { id:1, name:'Morning meditation session', dur:'15 min', cat:'Wellness', energy:1, done:false, ai:true  },
+  { id:2, name:'Deep work: Project proposal', dur:'2 hours',  cat:'Work',    energy:3, done:false, ai:false },
+  { id:3, name:'Team sync meeting',           dur:'45 min',  cat:'Work',    energy:2, done:false, ai:false },
+  { id:4, name:'Review learning materials',   dur:'1 hour',  cat:'Learning',energy:2, done:false, ai:true  },
+  { id:5, name:'Evening walk',                dur:'30 min',  cat:'Health',  energy:1, done:false, ai:false },
+];
+
+/* AI suggestion sets per energy state */
+const SUGGESTIONS = {
+  high: [
+    { icon:'fa-solid fa-person-running', name:'Deep Work Sprint',        match:95, desc:'Channel your peak energy into focused creative work', cat:'Productivity' },
+    { icon:'fa-solid fa-dumbbell',        name:'High-Intensity Workout',  match:90, desc:'Perfect time to hit the gym or go for a fast run',    cat:'Fitness'      },
+    { icon:'fa-solid fa-brain',           name:'Creative Project',        match:85, desc:'Tackle complex problems while your mind is sharp',     cat:'Creative'     },
+  ],
+  good: [
+    { icon:'fa-solid fa-table-cells',    name:'Moderate Focus Tasks',   match:88, desc:'Good for administrative work or routine tasks',         cat:'Work'      },
+    { icon:'fa-solid fa-person-walking', name:'Solo Walk',              match:82, desc:'A peaceful walk to maintain your energy',               cat:'Lifestyle' },
+    { icon:'fa-solid fa-dumbbell',       name:'Light Exercise',         match:78, desc:'Yoga, stretching, or a casual walk',                    cat:'Fitness'   },
+  ],
+  low: [
+    { icon:'fa-solid fa-table-cells',    name:'Low-Stakes Tasks',       match:85, desc:'Organize your space or catch up on emails',             cat:'Productivity' },
+    { icon:'fa-solid fa-music',          name:'Listen to Music or Podcast', match:90, desc:'Passive entertainment to restore energy',          cat:'Relaxation'   },
+    { icon:'fa-solid fa-book-open',      name:'Light Reading',          match:80, desc:'Gentle mental stimulation without effort',              cat:'Learning'     },
+  ],
+  rest: [
+    { icon:'fa-solid fa-mug-saucer',     name:'Rest & Recharge',        match:95, desc:'Your body needs downtime — honor it',                  cat:'Self-care' },
+    { icon:'fa-solid fa-spa',            name:'Gentle Mindfulness',     match:90, desc:'Short meditation or breathing exercises',               cat:'Wellness'  },
+    { icon:'fa-solid fa-moon',           name:'Power Nap',              match:85, desc:'20 minutes of rest can reset your afternoon',           cat:'Self-care' },
+  ],
+};
+
+/* Energy states config */
+const STATES = {
+  high: { min:65,  label:'High Energy',  labelColor:'#ea580c', pctColor:'#1c1b18', cardBg:'#fff4ec', fillColor:'#f97316', modeIcon:'fa-solid fa-bolt' },
+  good: { min:40,  label:'Good Energy',  labelColor:'#65a30d', pctColor:'#1c1b18', cardBg:'#f2f9e8', fillColor:'#84cc16', modeIcon:'fa-solid fa-sun'  },
+  low:  { min:15,  label:'Low Energy',   labelColor:'#0891b2', pctColor:'#1c1b18', cardBg:'#e0f7fa', fillColor:'#0ea5e9', modeIcon:'fa-solid fa-battery-quarter' },
+  rest: { min:0,   label:'Rest Mode',    labelColor:'#6b6860', pctColor:'#6b6860', cardBg:'#f0eeff', fillColor:'#a78bfa', modeIcon:'fa-solid fa-moon' },
+};
+
+/* Chart data: 24 hourly slots, each [high%, medium%, low%, rest%] */
+const CHART = [
+  [5,10,30,55],[5,8,25,62],[3,5,20,72],[3,5,18,74],   // 12am–3am
+  [4,6,20,70],[5,8,25,62],[10,20,35,35],[20,35,30,15], // 4am–7am
+  [40,35,15,10],[55,30,10,5],[65,25,7,3],[70,20,7,3],  // 8am–11am  (NOW ~slot 10 = 10am)
+  [72,18,7,3],[68,22,7,3],[60,25,10,5],[50,28,14,8],   // 12pm–3pm
+  [45,30,15,10],[40,30,18,12],[35,28,22,15],[30,28,25,17],// 4pm–7pm
+  [22,25,30,23],[15,20,35,30],[10,15,38,37],[6,10,35,49], // 8pm–11pm
+];
+const NOW_SLOT = 10; // ~10am
+
+/* ======================================================
+   GREETING
+====================================================== */
+(function(){
+  const h = new Date().getHours();
+  const p = h<12?'morning':h<17?'afternoon':'evening';
+  document.getElementById('greeting').textContent = `Good ${p}, sd`;
+})();
+
+/* ======================================================
+   TASKS
+====================================================== */
+function dots(n){ return [1,2,3].map(i=>`<span class="edot ${i<=n?'on':'off'}"></span>`).join(''); }
+
+function renderTasks(){
+  const done = tasks.filter(t=>t.done).length;
+  const total = tasks.length;
+  document.getElementById('stat-tasks').textContent = `${done}/${total}`;
+  document.getElementById('stat-pct').textContent   = Math.round(done/total*100)+'%';
+  document.getElementById('tasks-list').innerHTML = tasks.map(t=>`
+    <div class="task-item${t.done?' done':''}" onclick="toggleTask(${t.id})">
+      <div class="task-check">${t.done?'<i class="fa-solid fa-check"></i>':''}</div>
+      <div class="task-content">
+        <div class="task-name">${t.name}</div>
+        <div class="task-meta">
+          <span class="tmeta"><i class="fa-regular fa-clock"></i>${t.dur}</span>
+          <span class="edots">${dots(t.energy)}</span>
+          ${t.ai?`<span class="ai-pill"><i class="fa-solid fa-wand-magic-sparkles"></i>AI</span>`:''}
+          <span class="cat-pill cat-${t.cat.replace(/\s/g,'-')}">${t.cat}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+window.toggleTask = function(id){
+  const t = tasks.find(x=>x.id===id);
+  if(t){ t.done=!t.done; renderTasks(); }
+};
+renderTasks();
+
+/* ======================================================
+   CHART — Canvas: thick grouped bars, tooltip
+====================================================== */
+(function(){
+  const canvas  = document.getElementById('energy-chart');
+  const wrap    = document.getElementById('chart-wrap');
+  const tip     = document.getElementById('chart-tooltip');
+
+  const COLORS      = ['#fb923c','#bef264','#22d3ee','#c4b5fd'];
+  const LAYER_NAMES = ['High','Medium','Low','Rest'];
+
+  // Display from 6am: reorder so index 0 = 6am
+  const DISPLAY = [...CHART.slice(6), ...CHART.slice(0, 6)];
+  const N = DISPLAY.length; // 24 slots
+
+  const nowHour    = new Date().getHours();
+  const nowDisplay = (nowHour - 6 + 24) % 24;
+
+  // Layout constants
+  const GROUP_GAP  = 5;   // px gap between slot groups
+  const BAR_GAP    = 1;   // px gap between bars inside a group
+  const BARS       = 4;   // bars per group (High, Med, Low, Rest)
+  const H          = 130;
+  const RADIUS     = 3;
+
+  function roundTop(ctx, x, y, w, h, r) {
+    if (h <= 0) return;
+    r = Math.min(r, w / 2, h);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y,     x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x,     y + h, 0);
+    ctx.arcTo(x,     y + h, x,     y,     0);
+    ctx.arcTo(x,     y,     x + w, y,     r);
+    ctx.closePath();
+  }
+
+  let lastGroupW = 0, lastBarW = 0; // saved for hit-testing
+
+  function draw() {
+    const DPR = window.devicePixelRatio || 1;
+    const cssW = wrap.offsetWidth;
+    canvas.style.width  = cssW + 'px';
+    canvas.style.height = H + 'px';
+    canvas.width  = cssW * DPR;
+    canvas.height = H   * DPR;
+
+    const ctx = canvas.getContext('2d');
+    ctx.scale(DPR, DPR);
+    ctx.clearRect(0, 0, cssW, H);
+
+    const totalGap = GROUP_GAP * (N - 1);
+    const groupW   = (cssW - totalGap) / N;
+    const barW     = (groupW - BAR_GAP * (BARS - 1)) / BARS;
+    lastGroupW = groupW;
+    lastBarW   = barW;
+
+    DISPLAY.forEach((slot, gi) => {
+      const total = slot.reduce((a, b) => a + b, 0) || 1;
+      const gx    = gi * (groupW + GROUP_GAP);
+
+      // Draw the 4 bars side-by-side, each based on its % of total
+      slot.forEach((val, li) => {
+        const bh = Math.max(4, Math.round(val / total * H * 0.92));
+        const bx = gx + li * (barW + BAR_GAP);
+        const by = H - bh;
+        ctx.fillStyle = COLORS[li];
+        roundTop(ctx, bx, by, barW, bh, RADIUS);
+        ctx.fill();
+      });
+
+      // Current-time orange outline box
+      if (gi === nowDisplay) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(249,115,22,0.85)';
+        ctx.lineWidth   = 2;
+        ctx.lineJoin    = 'round';
+        const pad = 3;
+        ctx.strokeRect(gx - pad, pad, groupW + pad * 2, H - pad * 2);
+        ctx.restore();
+      }
+    });
+  }
+
+  // Hit-test: which group index is under mouse x?
+  function groupAt(mx) {
+    const groupW = lastGroupW;
+    const gi = Math.floor(mx / (groupW + GROUP_GAP));
+    return (gi >= 0 && gi < N) ? gi : -1;
+  }
+
+  canvas.addEventListener('mousemove', function(e) {
+    const rect = canvas.getBoundingClientRect();
+    const mx   = e.clientX - rect.left;
+    const gi   = groupAt(mx);
+    if (gi < 0) { tip.style.opacity = '0'; return; }
+
+    const hour    = (gi + 6) % 24;
+    const hourStr = hour.toString().padStart(2, '0') + ':00';
+    const slot    = DISPLAY[gi];
+    const total   = slot.reduce((a, b) => a + b, 0) || 1;
+    const maxIdx  = slot.indexOf(Math.max(...slot));
+    const pct     = Math.round(slot[maxIdx] / total * 100);
+
+    tip.textContent     = `${hourStr} · ${pct}% ${LAYER_NAMES[maxIdx]}`;
+    tip.style.opacity   = '1';
+
+    const cssW  = wrap.offsetWidth;
+    const tipW  = tip.offsetWidth;
+    const cx    = gi * (lastGroupW + GROUP_GAP) + lastGroupW / 2;
+    const left  = Math.min(Math.max(cx - tipW / 2, 0), cssW - tipW);
+    tip.style.left = left + 'px';
+    tip.style.top  = '-36px';
+  });
+
+  canvas.addEventListener('mouseleave', () => { tip.style.opacity = '0'; });
+
+  draw();
+  window.addEventListener('resize', draw);
+})();
+
+/* ======================================================
+   AI SUGGESTIONS
+====================================================== */
+function renderSuggestions(state){
+  const list = SUGGESTIONS[state]||SUGGESTIONS.good;
+  document.getElementById('suggestions-list').innerHTML = list.map(s=>`
+    <div class="sug-item">
+      <div class="sug-icon"><i class="${s.icon}"></i></div>
+      <div class="sug-body">
+        <div class="sug-row1">
+          <span class="sug-name">${s.name}</span>
+          <span class="sug-match">${s.match}% match</span>
+        </div>
+        <div class="sug-desc">${s.desc}</div>
+        <div class="sug-cat">${s.cat}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ======================================================
+   ENERGY SLIDER + DYNAMIC STATES
+====================================================== */
+function getState(val){
+  if(val>=65) return 'high';
+  if(val>=40) return 'good';
+  if(val>=15) return 'low';
+  return 'rest';
+}
+
+function applyEnergy(val){
+  const state = getState(val);
+  const cfg   = STATES[state];
+  const pct   = val+'%';
+
+  // Progress bar
+  const fill = document.getElementById('energy-fill');
+  fill.style.width      = pct;
+  fill.style.background = cfg.fillColor;
+
+  // Slider gradient
+  const slider = document.getElementById('energy-slider');
+  slider.style.background = `linear-gradient(90deg, ${cfg.fillColor} ${pct}, rgba(0,0,0,0.1) ${pct})`;
+
+  // Label & %
+  const lbl = document.getElementById('energy-label');
+  const pctEl= document.getElementById('energy-pct');
+  lbl.textContent  = cfg.label;
+  lbl.style.color  = cfg.labelColor;
+  pctEl.textContent= pct;
+  pctEl.style.color= cfg.pctColor;
+
+  // Card background
+  document.getElementById('energy-card').style.background = cfg.cardBg;
+
+  // Mode icon
+  document.getElementById('energy-mode-icon').className = cfg.modeIcon;
+
+  // AI suggestions
+  renderSuggestions(state);
+}
+
+const slider = document.getElementById('energy-slider');
+slider.addEventListener('input', ()=>applyEnergy(+slider.value));
+
+// Boot with animated fill
+setTimeout(()=>{
+  applyEnergy(72);
+  const fill = document.getElementById('energy-fill');
+  fill.style.transition = 'width 1s cubic-bezier(0.4,0,0.2,1), background 0.5s ease';
+}, 120);
+
+/* ======================================================
+   COINS COUNTER ANIMATION
+====================================================== */
+(function(){
+  const el = document.getElementById('coins-num');
+  let start=null;
+  const target=2847, dur=1300;
+  function step(ts){
+    if(!start) start=ts;
+    const p=Math.min((ts-start)/dur,1);
+    const e=1-Math.pow(1-p,3);
+    el.textContent=Math.round(e*target).toLocaleString();
+    if(p<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+})();
+
+/* ======================================================
+   MODAL
+====================================================== */
+const overlay = document.getElementById('modal-overlay');
+document.getElementById('open-modal').onclick  = ()=>overlay.classList.add('open');
+document.getElementById('close-modal').onclick  = ()=>overlay.classList.remove('open');
+overlay.addEventListener('click', e=>{ if(e.target===overlay) overlay.classList.remove('open'); });
+
+document.getElementById('submit-task').onclick = ()=>{
+  const name = document.getElementById('new-name').value.trim();
+  if(!name){ document.getElementById('new-name').focus(); return; }
+  tasks.push({
+    id: Date.now(),
+    name,
+    dur:  document.getElementById('new-dur').value.trim()||'—',
+    cat:  document.getElementById('new-cat').value,
+    energy: +document.getElementById('new-energy').value,
+    done: false, ai: false,
+  });
+  renderTasks();
+  overlay.classList.remove('open');
+  document.getElementById('new-name').value = '';
+  document.getElementById('new-dur').value  = '';
+};
+</script>
+</body>
+</html>

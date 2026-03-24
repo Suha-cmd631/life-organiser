@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Welcome | EnergyFlow</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/welcome.css">
+</head>
+<body>
+
+<!-- Progress -->
+<div class="progress-wrapper">
+  <span>Step 1 of 7</span>
+  <span>14%</span>
+</div>
+
+<div class="progress-bar">
+  <div class="progress-fill"></div>
+</div>
+
+<!-- Card -->
+<div class="container">
+   
+  <div class="icon">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user w-8 h-8 text-white"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+
+  </div>
+
+  <h1>Welcome! Let's get to know you</h1>
+  <p class="subtitle">What should we call you?</p>
+
+  <!-- Name Input -->
+  <input
+    type="text"
+    id="nameInput"
+    placeholder="Enter your name"
+  />
+
+  <!-- Continue Button -->
+  <button id="continueBtn" disabled>
+    Continue →
+  </button>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+const nameInput = document.getElementById("nameInput");
+const continueBtn = document.getElementById("continueBtn");
+
+/* Enable button only if name typed */
+nameInput.addEventListener("input", () => {
+  continueBtn.disabled = nameInput.value.trim() === "";
+});
+
+/* Go to next page */
+continueBtn.addEventListener("click", () => {
+  const name = nameInput.value.trim();
+
+  if (!name) {
+    alert("Please enter your name");
+    return;
+  }
+
+  /* store temporarily */
+  localStorage.setItem("name", name);
+
+  /* next step */
+  window.location.href = "energy.html";
+});
+</script>
+
+</body>
+</html>

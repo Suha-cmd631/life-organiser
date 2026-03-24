@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work Style | EnergyFlow</title>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/workstyle.css" />
+</head>
+
+<body>
+
+<!-- Progress -->
+<div class="progress-wrapper">
+  <span>Step 4 of 7</span>
+  <span>57%</span>
+</div>
+
+<div class="progress-bar">
+  <div class="progress-fill"></div>
+</div>
+
+<!-- Card -->
+<div class="card">
+
+  <div class="icon">🕒</div>
+
+  <h1>Your Work Style</h1>
+  <p class="subtitle">When are you most productive?</p>
+
+  <!-- Options -->
+  <div class="options">
+
+    <div class="option" onclick="selectOption(this)">
+      <span class="emoji">🌅</span>
+      <div>
+        <h3>Early Bird</h3>
+        <p>Most productive in the morning</p>
+      </div>
+    </div>
+
+    <div class="option" onclick="selectOption(this)">
+      <span class="emoji">🦉</span>
+      <div>
+        <h3>Night Owl</h3>
+        <p>Peak performance at night</p>
+      </div>
+    </div>
+
+    <div class="option" onclick="selectOption(this)">
+      <span class="emoji">🔄</span>
+      <div>
+        <h3>Flexible</h3>
+        <p>Adapts to the situation</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Buttons -->
+  <div class="buttons">
+    <button class="back" onclick="history.back()">← Back</button>
+    <button id="continueBtn" class="continue" disabled>Continue →</button>
+  </div>
+
+</div>
+
+<!-- JS -->
+<script>
+let selected = null;
+
+function selectOption(el) {
+  document.querySelectorAll(".option").forEach(o => o.classList.remove("active"));
+  el.classList.add("active");
+
+  selected = el.innerText;
+  document.getElementById("continueBtn").disabled = false;
+}
+
+/* navigation (temporary) */
+document.getElementById("continueBtn").addEventListener("click", () => {
+  window.location.href = "mood.html"; // change later
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Aesthetic Polaroid Booth</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Poppins', sans-serif;
+    background:#ffeef5;
+}
+
+/* Layout */
+.container{
+    display:flex;
+    height:100vh;
+}
+
+/* LEFT SIDE – Photo Strip */
+.left{
+    width:40%;
+    background:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow: 5px 0 15px rgba(0,0,0,0.05);
+}
+
+.photo-strip{
+    width:220px;
+    background:white;
+    padding:15px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.photo-strip img{
+    width:100%;
+    margin-bottom:10px;
+    border-radius:10px;
+}
+
+/* RIGHT SIDE – Controls */
+.right{
+    width:60%;
+    padding:30px;
+}
+
+h2{
+    color:#ff4d88;
+}
+
+.colors{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.color-circle{
+    width:25px;
+    height:25px;
+    border-radius:50%;
+    cursor:pointer;
+    border:2px solid white;
+    box-shadow:0 0 5px rgba(0,0,0,0.2);
+}
+
+/* Sticker Grid */
+.stickers{
+    display:grid;
+    grid-template-columns: repeat(6, 50px);
+    gap:15px;
+    margin-top:20px;
+}
+
+.stickers div{
+    background:#fff0f5;
+    border-radius:12px;
+    text-align:center;
+    font-size:22px;
+    padding:10px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.stickers div:hover{
+    background:#ffd6e7;
+    transform:scale(1.1);
+}
+
+button{
+    margin-top:20px;
+    padding:10px 25px;
+    border:none;
+    border-radius:25px;
+    background:#ff4d88;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ff1f6b;
+}
+
+video{
+    display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT SIDE -->
+    <div class="left">
+        <div class="photo-strip" id="photoStrip">
+            <!-- Photos will appear here -->
+        </div>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right">
+
+        <h2>Frame Colors</h2>
+
+        <div class="colors">
+            <div class="color-circle" style="background:#ffffff" onclick="changeFrame('#ffffff')"></div>
+            <div class="color-circle" style="background:#ffcce6" onclick="changeFrame('#ffcce6')"></div>
+            <div class="color-circle" style="background:#ffd6a5" onclick="changeFrame('#ffd6a5')"></div>
+            <div class="color-circle" style="background:#caffbf" onclick="changeFrame('#caffbf')"></div>
+            <div class="color-circle" style="background:#bdb2ff" onclick="changeFrame('#bdb2ff')"></div>
+        </div>
+
+        <h2>Stickers</h2>
+
+        <div class="stickers">
+            <div onclick="addSticker('💖')">💖</div>
+            <div onclick="addSticker('🌸')">🌸</div>
+            <div onclick="addSticker('✨')">✨</div>
+            <div onclick="addSticker('🦋')">🦋</div>
+            <div onclick="addSticker('🎀')">🎀</div>
+            <div onclick="addSticker('🌈')">🌈</div>
+            <div onclick="addSticker('🍓')">🍓</div>
+            <div onclick="addSticker('☁️')">☁️</div>
+            <div onclick="addSticker('💕')">💕</div>
+            <div onclick="addSticker('🌷')">🌷</div>
+        </div>
+
+        <br>
+
+        <button onclick="startCamera()">Start Camera</button>
+        <button onclick="takePhoto()">Take Photo</button>
+        <button onclick="downloadStrip()">Download</button>
+
+        <video id="video" width="300" height="225" autoplay></video>
+
+    </div>
+
+</div>
+
+<script>
+
+let video = document.getElementById("video");
+let photoStrip = document.getElementById("photoStrip");
+let photoCount = 0;
+let stream;
+
+function startCamera(){
+    video.style.display="block";
+    navigator.mediaDevices.getUserMedia({video:true})
+    .then(s=>{
+        stream = s;
+        video.srcObject = stream;
+    });
+}
+
+function takePhoto(){
+    if(photoCount >= 5){
+        alert("Only 5 photos allowed!");
+        return;
+    }
+
+    let canvas = document.createElement("canvas");
+    canvas.width = 300;
+    canvas.height = 225;
+
+    let ctx = canvas.getContext("2d");
+    ctx.drawImage(video,0,0,300,225);
+
+    let img = document.createElement("img");
+    img.src = canvas.toDataURL();
+
+    photoStrip.appendChild(img);
+    photoCount++;
+}
+
+function changeFrame(color){
+    photoStrip.style.background = color;
+}
+
+function addSticker(emoji){
+    let sticker = document.createElement("div");
+    sticker.innerHTML = emoji;
+    sticker.style.position="absolute";
+    sticker.style.fontSize="30px";
+    sticker.style.left="100px";
+    sticker.style.top="100px";
+    document.querySelector(".left").appendChild(sticker);
+}
+
+function downloadStrip(){
+    html2canvas(photoStrip).then(canvas=>{
+        let link = document.createElement("a");
+        link.download = "polaroid.png";
+        link.href = canvas.toDataURL();
+        link.click();
+    });
+}
+
+</script>
+
+<!-- html2canvas CDN -->
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+</body>
+</html>

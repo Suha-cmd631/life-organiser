@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>profile page</title>
+    <link href="./style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="profile-container">
+        <h2>Hey, Tell us about you</h2>
+        <p>This Helps You To Personalize Your Daily Plans</p>
+        <form onsubmit="return saveProfile()">
+        <label>Personality type</label>
+        <select id="personality" required>
+            <option value="">Introvert</option>
+            <option value="">Extrovert</option>
+            <option value="">Ambivert</option>
+        </select>
+        <label>Current Energy level</label>
+        <select id="energy" required>
+            <option value="">Low</option>
+            <option value="">Medium</option>
+            <option value="">High</option>
+        </select>
+        <label>Preferred Work Time</label>
+        <select id="time" required>
+            <option value="">Morning</option>
+            <option value="">Evening</option>
+            <option value="">Night</option>
+        </select>
+        <label>Main Goal</label>
+        <select id="goal" required>
+            <option value="">Study</option>
+            <option value="">Fitness</option>
+            <option value="">Productivity</option>
+        </select>
+    </form>
+    </div>
+    
+    <button type="submit">Save the Profile</button>
+    <script>
+        function  saveProfile(){
+            const profile={
+                personality: document.getElementById("personality").value,
+                energy: document.getElementById("energy").value,
+                time: document.getElementById("time").value,
+                goal: document.getElementById("goal").value
+            };
+            localStorage.setItem("userProfile",JSON.stringify(profile));
+            window.location.href="dashboard.html";
+            return false;
+        }
+    </script>
+</body>
+</html>

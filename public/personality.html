@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Personality Setup | EnergyFlow</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/personality.css">
+</head>
+<body>
+
+<!-- Progress -->
+<div class="progress-wrapper">
+  <span>Step 3 of 7</span>
+  <span>43%</span>
+</div>
+
+<div class="progress-bar">
+  <div class="progress-fill"></div>
+</div>
+
+<!-- Card -->
+<form class="container" id="personalityForm">
+
+  <div class="icon">🎨</div>
+
+  <h1>Your Personality</h1>
+  <p class="subtitle">
+    This helps us suggest the activities that suit you best
+  </p>
+
+  <!-- OPTIONS -->
+  <div class="options">
+
+    <!-- moving highlight -->
+    <div class="selector"></div>
+
+    <button type="button" class="option" data-value="Introvert">
+      <span class="emoji">🌙</span>
+      <div>
+        <strong>Introvert</strong>
+        <p>I recharge alone</p>
+      </div>
+    </button>
+
+    <button type="button" class="option" data-value="Ambivert">
+      <span class="emoji">🌈</span>
+      <div>
+        <strong>Ambivert</strong>
+        <p>I enjoy both alone time and socializing</p>
+      </div>
+    </button>
+
+    <button type="button" class="option" data-value="Extrovert">
+      <span class="emoji">🌞</span>
+      <div>
+        <strong>Extrovert</strong>
+        <p>I thrive in social settings</p>
+      </div>
+    </button>
+
+  </div>
+
+  <!-- Buttons -->
+  <div class="btn-row">
+    <button type="button" class="back-btn" onclick="history.back()">← Back</button>
+    <button type="submit" class="next-btn" id="continueBtn" disabled>
+      Continue →
+    </button>
+  </div>
+
+</form>
+
+<!-- SCRIPT -->
+<script>
+const options = document.querySelectorAll(".option");
+const selector = document.querySelector(".selector");
+const continueBtn = document.getElementById("continueBtn");
+
+let selected = null;
+
+/* move sliding highlight */
+function moveSelector(el) {
+  selector.style.transform = `translateY(${el.offsetTop}px)`;
+}
+
+/* click handling */
+options.forEach(btn => {
+  selector.style.opacity = "0";
+
+  btn.addEventListener("click", () => {
+
+    options.forEach(o => o.classList.remove("active"));
+    btn.classList.add("active");
+
+    selected = btn.dataset.value;
+
+    /* enable continue */
+    continueBtn.disabled = false;
+   selector.style.opacity = "1";
+
+    /* smooth highlight move */
+    moveSelector(btn);
+
+    /* store temporarily */
+    localStorage.setItem("personality", selected);
+  });
+});
+
+/* submit */
+document.getElementById("personalityForm").addEventListener("submit", e => {
+  e.preventDefault();
+  if (!selected) return;
+  window.location.href = "workstyle.html";
+});
+
+/* initial selector position */
+// window.onload = () => moveSelector(options[0]);
+</script>
+
+</body>
+</html>

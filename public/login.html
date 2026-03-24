@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>welcomeFlow Login</title>
+  <link rel="stylesheet" href="css/login.css">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+
+  <div class="left" data-aos="fade-right">
+    <h1 >welcomeFlow</h1>
+    <p class="tagline">
+      Align your tasks with your welcome.<br>
+      Live smarter, feel better.
+    </p>
+
+    <ul>
+      <li>⚡ AI-powered task suggestions</li>
+      <li>🧠 Personality-based scheduling</li>
+      <li>🏆 Earn rewards for productivity</li>
+    </ul>
+  </div>
+
+  <div class="right" data-aos="fade-left">
+
+
+    <div class="tabs" data-aos="fade-up" data-aos-delay="100">
+      <button class="tab active" onclick="showLogin()">Sign In</button>
+      <button class="tab" onclick="showSignup()">Sign Up</button>
+    </div>
+
+
+    <form id="loginForm" action="/login" method="POST">
+      <h2>Welcome back!</h2>
+      <p class="sub">Enter your credentials</p>
+      <p id="message" style="color:red; text-align:center;"></p>
+      <label>Email</label>
+      <input type="email" name="email" placeholder="you@example.com" required>
+
+      <label>Password</label>
+      <input type="password" name="password" placeholder="••••••••" required>
+
+      <a href="#" class="forgot">Forgot password?</a>
+
+      <button class="main-btn" type="submit">Sign In →</button>
+    </form>
+
+
+    <form id="signupForm" class="hidden" action="/register" method="POST">
+      <h2>Create account</h2>
+      <p class="sub">Start your productivity journey</p>
+
+      <label>Full Name</label>
+      <input type="text" name="name" placeholder="John Doe" required>
+
+      <label>Email</label>
+      <input type="email" name="email" placeholder="you@example.com" required>
+
+      <label>Password</label>
+      <input type="password" name="password" placeholder="••••••••" required>
+
+      <button class="main-btn" type="submit">Create Account →</button>
+    </form>
+
+  </div>
+</div>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  function showLogin() {
+    document.getElementById("loginForm").classList.remove("hidden");
+    document.getElementById("signupForm").classList.add("hidden");
+
+    document.querySelectorAll(".tab")[0].classList.add("active");
+    document.querySelectorAll(".tab")[1].classList.remove("active");
+  }
+
+  function showSignup() {
+    document.getElementById("signupForm").classList.remove("hidden");
+    document.getElementById("loginForm").classList.add("hidden");
+
+    document.querySelectorAll(".tab")[1].classList.add("active");
+    document.querySelectorAll(".tab")[0].classList.remove("active");
+  }
+  AOS.init({
+    duration: 1500,
+    once: true     
+  });
+  const params = new URLSearchParams(window.location.search);
+  const msg = params.get("msg");
+
+  if (msg) {
+    const messageBox = document.getElementById("message");
+    messageBox.textContent = msg;
+
+    // Green if success, red if error
+    if (msg.toLowerCase().includes("success")) {
+      messageBox.style.color = "green";
+      localStorage.setItem("email", email);
+    } else {
+      messageBox.style.color = "red";
+    }
+  }
+</script>
+
+</body>
+</html>

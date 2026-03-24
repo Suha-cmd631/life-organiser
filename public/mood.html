@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Current Mood | EnergyFlow</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/mood.css">
+</head>
+<body>
+
+<!-- Progress -->
+<div class="progress-wrapper">
+  <span>Step 5 of 7</span>
+  <span>71%</span>
+</div>
+
+<div class="progress-bar">
+  <div class="progress-fill"></div>
+</div>
+
+<!-- Card -->
+<div class="container">
+
+  <div class="icon">♡</div>
+
+  <h1>Current Mood</h1>
+  <p class="subtitle">How are you feeling right now?</p>
+
+  <!-- Mood Grid -->
+  <div class="mood-grid">
+
+    <button class="mood" data-value="Energetic">⚡<span>Energetic</span></button>
+    <button class="mood" data-value="Calm">😌<span>Calm</span></button>
+    <button class="mood" data-value="Tired">😴<span>Tired</span></button>
+
+    <button class="mood" data-value="Stressed">😰<span>Stressed</span></button>
+    <button class="mood" data-value="Focused">🎯<span>Focused</span></button>
+    <button class="mood" data-value="Relaxed">😚<span>Happy</span></button>
+
+  </div>
+
+  <!-- Buttons -->
+  <div class="btn-row">
+    <button class="back-btn" onclick="history.back()">← Back</button>
+    <button class="next-btn" id="continueBtn" disabled>Continue →</button>
+  </div>
+
+</div>
+
+<!-- JS -->
+<script>
+const moods = document.querySelectorAll(".mood");
+const continueBtn = document.getElementById("continueBtn");
+
+let selectedMood = null;
+
+moods.forEach(btn => {
+  btn.addEventListener("click", () => {
+
+    moods.forEach(m => m.classList.remove("active"));
+    btn.classList.add("active");
+
+    selectedMood = btn.dataset.value;
+
+    continueBtn.disabled = false;
+
+    localStorage.setItem("mood", selectedMood);
+  });
+});
+
+continueBtn.addEventListener("click", () => {
+  if (!selectedMood) return;
+  window.location.href = "activities.html"; // next step
+});
+</script>
+
+</body>
+</html>
