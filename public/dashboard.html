@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Energia — Energy Dashboard</title>
-  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="./css/dashboard.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 </head>
 <body>
@@ -25,7 +25,6 @@
   </div>
 </header>
 
-<!-- DASHBOARD GRID -->
 <main class="dashboard">
 
   <!-- STATS ROW -->
@@ -54,14 +53,11 @@
 
   <!-- LEFT COLUMN -->
   <aside class="left-col">
-
     <!-- Energy Card -->
     <div class="card energy-card" id="energy-card">
       <div class="energy-card-header">
         <span class="card-title">Your Energy</span>
-        <div class="energy-mode-btn" id="energy-mode-btn">
-          <i class="fa-solid fa-sun" id="energy-mode-icon"></i>
-        </div>
+        <div class="energy-mode-btn"><i class="fa-solid fa-sun" id="energy-mode-icon"></i></div>
       </div>
       <div class="energy-prog-bg">
         <div class="energy-prog-fill" id="energy-fill"></div>
@@ -69,7 +65,7 @@
       <input type="range" class="energy-slider" id="energy-slider" min="0" max="100" value="72" />
       <div class="energy-footer">
         <span class="energy-label-text" id="energy-label">Good Energy</span>
-        <span class="energy-pct-text" id="energy-pct">72%</span>
+        <span class="energy-pct-text"   id="energy-pct">72%</span>
       </div>
     </div>
 
@@ -92,9 +88,7 @@
         <span class="card-title">Personality</span>
         <div class="personality-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
       </div>
-      <div class="personality-track">
-        <div class="personality-thumb"></div>
-      </div>
+      <div class="personality-track"><div class="personality-thumb"></div></div>
       <div class="personality-labels">
         <span><i class="fa-solid fa-user"></i>&ensp;Introvert</span>
         <span class="active">Ambivert</span>
@@ -102,7 +96,6 @@
       </div>
       <p class="personality-note">AI uses this to suggest activities that match your social energy</p>
     </div>
-
   </aside>
 
   <!-- MIDDLE COLUMN -->
@@ -110,9 +103,7 @@
     <div class="card tasks-card">
       <div class="tasks-header">
         <span class="tasks-title">Today's Tasks</span>
-        <button class="add-btn" id="open-modal">
-          <i class="fa-solid fa-plus"></i> Add Task
-        </button>
+        <button class="add-btn" id="open-modal"><i class="fa-solid fa-plus"></i> Add Task</button>
       </div>
       <div class="tasks-list" id="tasks-list"></div>
     </div>
@@ -125,8 +116,8 @@
     <div class="card chart-card">
       <div class="chart-title">Today's Energy Flow</div>
       <div class="chart-wrap" id="chart-wrap">
-        <canvas id="energy-chart" height="130"></canvas>
         <div class="chart-tooltip" id="chart-tooltip"></div>
+        <canvas id="energy-chart"></canvas>
       </div>
       <div class="chart-xaxis">
         <span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span>
@@ -143,19 +134,16 @@
     <div class="card">
       <div class="ai-card-header">
         <div class="ai-brain-icon"><i class="fa-solid fa-brain"></i></div>
-        <div>
-          <div class="ai-card-title">AI Suggestions</div>
-        </div>
+        <div><div class="ai-card-title">AI Suggestions</div></div>
       </div>
       <div class="ai-card-sub">Based on your energy &amp; personality</div>
       <div id="suggestions-list"></div>
     </div>
 
   </aside>
-
 </main>
 
-<!-- ADD TASK MODAL -->
+<!-- MODAL -->
 <div class="modal-overlay" id="modal-overlay">
   <div class="modal">
     <div class="modal-header">
@@ -183,9 +171,9 @@
     <div class="f-group">
       <label class="f-label">Energy Required</label>
       <select class="f-select" id="new-energy">
-        <option value="1">Low (1 dot)</option>
-        <option value="2" selected>Medium (2 dots)</option>
-        <option value="3">High (3 dots)</option>
+        <option value="1">Low (●○○)</option>
+        <option value="2" selected>Medium (●●○)</option>
+        <option value="3">High (●●●)</option>
       </select>
     </div>
     <button class="modal-btn" id="submit-task">Add Task</button>
@@ -193,79 +181,97 @@
 </div>
 
 <script>
-/* ======================================================
-   DATA
-====================================================== */
+/* ================================================================
+   STATIC DATA
+================================================================ */
 const tasks = [
   { id:1, name:'Morning meditation session', dur:'15 min', cat:'Wellness', energy:1, done:false, ai:true  },
-  { id:2, name:'Deep work: Project proposal', dur:'2 hours',  cat:'Work',    energy:3, done:false, ai:false },
+  { id:2, name:'Deep work: Project proposal', dur:'2 hours', cat:'Work',    energy:3, done:false, ai:false },
   { id:3, name:'Team sync meeting',           dur:'45 min',  cat:'Work',    energy:2, done:false, ai:false },
   { id:4, name:'Review learning materials',   dur:'1 hour',  cat:'Learning',energy:2, done:false, ai:true  },
   { id:5, name:'Evening walk',                dur:'30 min',  cat:'Health',  energy:1, done:false, ai:false },
 ];
 
-/* AI suggestion sets per energy state */
 const SUGGESTIONS = {
   high: [
-    { icon:'fa-solid fa-person-running', name:'Deep Work Sprint',        match:95, desc:'Channel your peak energy into focused creative work', cat:'Productivity' },
-    { icon:'fa-solid fa-dumbbell',        name:'High-Intensity Workout',  match:90, desc:'Perfect time to hit the gym or go for a fast run',    cat:'Fitness'      },
-    { icon:'fa-solid fa-brain',           name:'Creative Project',        match:85, desc:'Tackle complex problems while your mind is sharp',     cat:'Creative'     },
+    { icon:'fa-solid fa-person-running', name:'Deep Work Sprint',       match:95, desc:'Channel your peak energy into focused creative work', cat:'Productivity' },
+    { icon:'fa-solid fa-dumbbell',       name:'High-Intensity Workout', match:90, desc:'Perfect time to hit the gym or go for a fast run',    cat:'Fitness'      },
+    { icon:'fa-solid fa-brain',          name:'Creative Project',       match:85, desc:'Tackle complex problems while your mind is sharp',    cat:'Creative'     },
   ],
   good: [
-    { icon:'fa-solid fa-table-cells',    name:'Moderate Focus Tasks',   match:88, desc:'Good for administrative work or routine tasks',         cat:'Work'      },
-    { icon:'fa-solid fa-person-walking', name:'Solo Walk',              match:82, desc:'A peaceful walk to maintain your energy',               cat:'Lifestyle' },
-    { icon:'fa-solid fa-dumbbell',       name:'Light Exercise',         match:78, desc:'Yoga, stretching, or a casual walk',                    cat:'Fitness'   },
+    { icon:'fa-solid fa-table-cells',    name:'Moderate Focus Tasks',  match:88, desc:'Good for administrative work or routine tasks',        cat:'Work'      },
+    { icon:'fa-solid fa-person-walking', name:'Solo Walk',             match:82, desc:'A peaceful walk to maintain your energy',              cat:'Lifestyle' },
+    { icon:'fa-solid fa-dumbbell',       name:'Light Exercise',        match:78, desc:'Yoga, stretching, or a casual walk',                   cat:'Fitness'   },
   ],
   low: [
-    { icon:'fa-solid fa-table-cells',    name:'Low-Stakes Tasks',       match:85, desc:'Organize your space or catch up on emails',             cat:'Productivity' },
-    { icon:'fa-solid fa-music',          name:'Listen to Music or Podcast', match:90, desc:'Passive entertainment to restore energy',          cat:'Relaxation'   },
-    { icon:'fa-solid fa-book-open',      name:'Light Reading',          match:80, desc:'Gentle mental stimulation without effort',              cat:'Learning'     },
+    { icon:'fa-solid fa-table-cells',    name:'Low-Stakes Tasks',      match:85, desc:'Organize your space or catch up on emails',            cat:'Productivity' },
+    { icon:'fa-solid fa-music',          name:'Listen to Music or Podcast', match:90, desc:'Passive entertainment to restore energy',        cat:'Relaxation'   },
+    { icon:'fa-solid fa-book-open',      name:'Light Reading',         match:80, desc:'Gentle mental stimulation without effort',             cat:'Learning'     },
   ],
   rest: [
-    { icon:'fa-solid fa-mug-saucer',     name:'Rest & Recharge',        match:95, desc:'Your body needs downtime — honor it',                  cat:'Self-care' },
-    { icon:'fa-solid fa-spa',            name:'Gentle Mindfulness',     match:90, desc:'Short meditation or breathing exercises',               cat:'Wellness'  },
-    { icon:'fa-solid fa-moon',           name:'Power Nap',              match:85, desc:'20 minutes of rest can reset your afternoon',           cat:'Self-care' },
+    { icon:'fa-solid fa-mug-saucer',     name:'Rest & Recharge',       match:95, desc:'Your body needs downtime — honor it',                 cat:'Self-care' },
+    { icon:'fa-solid fa-spa',            name:'Gentle Mindfulness',    match:90, desc:'Short meditation or breathing exercises',              cat:'Wellness'  },
+    { icon:'fa-solid fa-moon',           name:'Power Nap',             match:85, desc:'20 minutes of rest can reset your afternoon',          cat:'Self-care' },
   ],
 };
 
-/* Energy states config */
 const STATES = {
-  high: { min:65,  label:'High Energy',  labelColor:'#ea580c', pctColor:'#1c1b18', cardBg:'#fff4ec', fillColor:'#f97316', modeIcon:'fa-solid fa-bolt' },
-  good: { min:40,  label:'Good Energy',  labelColor:'#65a30d', pctColor:'#1c1b18', cardBg:'#f2f9e8', fillColor:'#84cc16', modeIcon:'fa-solid fa-sun'  },
-  low:  { min:15,  label:'Low Energy',   labelColor:'#0891b2', pctColor:'#1c1b18', cardBg:'#e0f7fa', fillColor:'#0ea5e9', modeIcon:'fa-solid fa-battery-quarter' },
-  rest: { min:0,   label:'Rest Mode',    labelColor:'#6b6860', pctColor:'#6b6860', cardBg:'#f0eeff', fillColor:'#a78bfa', modeIcon:'fa-solid fa-moon' },
+  high: { label:'High Energy',  labelColor:'#ea580c', cardBg:'#fff4ec', fillColor:'#f97316', modeIcon:'fa-solid fa-bolt'            },
+  good: { label:'Good Energy',  labelColor:'#65a30d', cardBg:'#f2f9e8', fillColor:'#84cc16', modeIcon:'fa-solid fa-sun'             },
+  low:  { label:'Low Energy',   labelColor:'#0891b2', cardBg:'#e8f7fc', fillColor:'#0ea5e9', modeIcon:'fa-solid fa-battery-quarter' },
+  rest: { label:'Rest Mode',    labelColor:'#7c3aed', cardBg:'#f3f0ff', fillColor:'#a78bfa', modeIcon:'fa-solid fa-moon'            },
 };
 
-/* Chart data: 24 hourly slots, each [high%, medium%, low%, rest%] */
-const CHART = [
-  [5,10,30,55],[5,8,25,62],[3,5,20,72],[3,5,18,74],   // 12am–3am
-  [4,6,20,70],[5,8,25,62],[10,20,35,35],[20,35,30,15], // 4am–7am
-  [40,35,15,10],[55,30,10,5],[65,25,7,3],[70,20,7,3],  // 8am–11am  (NOW ~slot 10 = 10am)
-  [72,18,7,3],[68,22,7,3],[60,25,10,5],[50,28,14,8],   // 12pm–3pm
-  [45,30,15,10],[40,30,18,12],[35,28,22,15],[30,28,25,17],// 4pm–7pm
-  [22,25,30,23],[15,20,35,30],[10,15,38,37],[6,10,35,49], // 8pm–11pm
+/* 24 hourly energy slots — index 0 = midnight, 6 = 6 AM, 12 = noon, 18 = 6 PM
+   Each slot: [High%, Medium%, Low%, Rest%]  (they roughly sum to 100) */
+const CHART_DATA = [
+  [5, 8,25,62],  // 0 midnight
+  [4, 6,20,70],  // 1
+  [3, 5,18,74],  // 2
+  [3, 5,18,74],  // 3
+  [4, 7,22,67],  // 4
+  [6,10,28,56],  // 5
+  [12,22,35,31], // 6  AM
+  [22,35,28,15], // 7
+  [42,34,15, 9], // 8
+  [58,28, 9, 5], // 9
+  [68,22, 7, 3], // 10
+  [72,20, 5, 3], // 11
+  [74,18, 5, 3], // 12 PM  ← peak in reference
+  [70,20, 7, 3], // 13
+  [65,24, 8, 3], // 14
+  [58,26,10, 6], // 15
+  [50,28,14, 8], // 16
+  [44,29,17,10], // 17
+  [38,28,20,14], // 18  6 PM
+  [30,26,24,20], // 19
+  [22,24,28,26], // 20
+  [14,18,32,36], // 21
+  [ 8,13,35,44], // 22
+  [ 5, 9,28,58], // 23
 ];
-const NOW_SLOT = 10; // ~10am
 
-/* ======================================================
+/* ================================================================
    GREETING
-====================================================== */
+================================================================ */
 (function(){
   const h = new Date().getHours();
-  const p = h<12?'morning':h<17?'afternoon':'evening';
+  const p = h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening';
   document.getElementById('greeting').textContent = `Good ${p}, sd`;
 })();
 
-/* ======================================================
+/* ================================================================
    TASKS
-====================================================== */
-function dots(n){ return [1,2,3].map(i=>`<span class="edot ${i<=n?'on':'off'}"></span>`).join(''); }
+================================================================ */
+function dots(n){
+  return [1,2,3].map(i=>`<span class="edot ${i<=n?'on':'off'}"></span>`).join('');
+}
 
 function renderTasks(){
-  const done = tasks.filter(t=>t.done).length;
+  const done  = tasks.filter(t=>t.done).length;
   const total = tasks.length;
   document.getElementById('stat-tasks').textContent = `${done}/${total}`;
-  document.getElementById('stat-pct').textContent   = Math.round(done/total*100)+'%';
+  document.getElementById('stat-pct').textContent   = `${Math.round(done/total*100)}%`;
   document.getElementById('tasks-list').innerHTML = tasks.map(t=>`
     <div class="task-item${t.done?' done':''}" onclick="toggleTask(${t.id})">
       <div class="task-check">${t.done?'<i class="fa-solid fa-check"></i>':''}</div>
@@ -275,244 +281,262 @@ function renderTasks(){
           <span class="tmeta"><i class="fa-regular fa-clock"></i>${t.dur}</span>
           <span class="edots">${dots(t.energy)}</span>
           ${t.ai?`<span class="ai-pill"><i class="fa-solid fa-wand-magic-sparkles"></i>AI</span>`:''}
-          <span class="cat-pill cat-${t.cat.replace(/\s/g,'-')}">${t.cat}</span>
+          <span class="cat-pill cat-${t.cat}">${t.cat}</span>
         </div>
       </div>
     </div>
   `).join('');
 }
-window.toggleTask = function(id){
+window.toggleTask = id => {
   const t = tasks.find(x=>x.id===id);
   if(t){ t.done=!t.done; renderTasks(); }
 };
 renderTasks();
 
-/* ======================================================
-   CHART — Canvas: thick grouped bars, tooltip
-====================================================== */
+/* ================================================================
+   AI SUGGESTIONS
+================================================================ */
+function renderSuggestions(state){
+  document.getElementById('suggestions-list').innerHTML =
+    (SUGGESTIONS[state]||SUGGESTIONS.good).map(s=>`
+      <div class="sug-item">
+        <div class="sug-icon"><i class="${s.icon}"></i></div>
+        <div class="sug-body">
+          <div class="sug-row1">
+            <span class="sug-name">${s.name}</span>
+            <span class="sug-match">${s.match}% match</span>
+          </div>
+          <div class="sug-desc">${s.desc}</div>
+          <div class="sug-cat">${s.cat}</div>
+        </div>
+      </div>
+    `).join('');
+}
+
+/* ================================================================
+   ENERGY SLIDER
+================================================================ */
+function getState(v){ return v>=65?'high':v>=40?'good':v>=15?'low':'rest'; }
+
+function applyEnergy(val){
+  const state = getState(val);
+  const cfg   = STATES[state];
+  const pct   = val + '%';
+
+  const fill = document.getElementById('energy-fill');
+  fill.style.width      = pct;
+  fill.style.background = cfg.fillColor;
+
+  const sl = document.getElementById('energy-slider');
+  sl.style.background = `linear-gradient(90deg,${cfg.fillColor} ${pct},rgba(0,0,0,0.09) ${pct})`;
+
+  document.getElementById('energy-label').textContent = cfg.label;
+  document.getElementById('energy-label').style.color = cfg.labelColor;
+  document.getElementById('energy-pct').textContent   = pct;
+  document.getElementById('energy-card').style.background = cfg.cardBg;
+  document.getElementById('energy-mode-icon').className   = cfg.modeIcon;
+
+  renderSuggestions(state);
+}
+
+document.getElementById('energy-slider').addEventListener('input', e => applyEnergy(+e.target.value));
+setTimeout(()=>{ applyEnergy(72); }, 100);
+
+/* ================================================================
+   COINS COUNTER ANIMATION
+================================================================ */
 (function(){
-  const canvas  = document.getElementById('energy-chart');
-  const wrap    = document.getElementById('chart-wrap');
-  const tip     = document.getElementById('chart-tooltip');
+  const el = document.getElementById('coins-num');
+  let start = null;
+  const target = 2847, dur = 1200;
+  (function step(ts){
+    if(!start) start = ts;
+    const p = Math.min((ts-start)/dur, 1);
+    el.textContent = Math.round((1-Math.pow(1-p,3))*target).toLocaleString();
+    if(p<1) requestAnimationFrame(step);
+  })(0);
+})();
 
-  const COLORS      = ['#fb923c','#bef264','#22d3ee','#c4b5fd'];
-  const LAYER_NAMES = ['High','Medium','Low','Rest'];
+/* ================================================================
+   ENERGY FLOW CHART — Canvas
+   Matches reference: thick grouped 4-bar clusters per hour slot,
+   current-time slot highlighted with outline + auto tooltip
+================================================================ */
+(function(){
+  const canvas = document.getElementById('energy-chart');
+  const wrap   = document.getElementById('chart-wrap');
+  const tip    = document.getElementById('chart-tooltip');
 
-  // Display from 6am: reorder so index 0 = 6am
-  const DISPLAY = [...CHART.slice(6), ...CHART.slice(0, 6)];
-  const N = DISPLAY.length; // 24 slots
+  /* Colors: High=orange, Medium=lime, Low=cyan, Rest=lavender */
+  const COLORS = ['#fb923c','#bef264','#22d3ee','#c4b5fd'];
+  const NAMES  = ['High','Medium','Low','Rest'];
 
-  const nowHour    = new Date().getHours();
-  const nowDisplay = (nowHour - 6 + 24) % 24;
+  /* Display order: 6 AM → 5 AM (so chart reads left=dawn, right=late night) */
+  const DISP = [...CHART_DATA.slice(6), ...CHART_DATA.slice(0, 6)];
+  const N    = DISP.length; // 24
 
-  // Layout constants
-  const GROUP_GAP  = 5;   // px gap between slot groups
-  const BAR_GAP    = 1;   // px gap between bars inside a group
-  const BARS       = 4;   // bars per group (High, Med, Low, Rest)
-  const H          = 130;
-  const RADIUS     = 3;
+  /* Which display-index is "now" */
+  function nowIdx(){
+    return (new Date().getHours() - 6 + 24) % 24;
+  }
 
-  function roundTop(ctx, x, y, w, h, r) {
-    if (h <= 0) return;
-    r = Math.min(r, w / 2, h);
+  const CHART_H  = 120;  // canvas drawing height px
+  const GRP_GAP  = 4;    // gap between hour groups
+  const BAR_GAP  = 1;    // gap between bars inside a group
+  const N_BARS   = 4;
+  const R        = 3;    // bar top-corner radius
+
+  let gW = 0; // computed group width, saved for hit-test
+
+  function roundedTop(ctx, x, y, w, h, r){
+    if(h <= 0) return;
+    r = Math.min(r, w/2, h/2);
     ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y,     x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x,     y + h, 0);
-    ctx.arcTo(x,     y + h, x,     y,     0);
-    ctx.arcTo(x,     y,     x + w, y,     r);
+    ctx.moveTo(x+r, y);
+    ctx.lineTo(x+w-r, y);
+    ctx.arcTo(x+w, y,   x+w, y+r,   r);
+    ctx.lineTo(x+w, y+h);
+    ctx.lineTo(x,   y+h);
+    ctx.lineTo(x,   y+r);
+    ctx.arcTo(x,   y,   x+r, y,     r);
     ctx.closePath();
   }
 
-  let lastGroupW = 0, lastBarW = 0; // saved for hit-testing
+  function draw(){
+    const DPR  = window.devicePixelRatio || 1;
+    const cssW = wrap.clientWidth;           // actual CSS pixel width of the wrap
+    const cssH = CHART_H;
 
-  function draw() {
-    const DPR = window.devicePixelRatio || 1;
-    const cssW = wrap.offsetWidth;
     canvas.style.width  = cssW + 'px';
-    canvas.style.height = H + 'px';
-    canvas.width  = cssW * DPR;
-    canvas.height = H   * DPR;
+    canvas.style.height = cssH + 'px';
+    canvas.width  = Math.round(cssW * DPR);
+    canvas.height = Math.round(cssH * DPR);
 
     const ctx = canvas.getContext('2d');
     ctx.scale(DPR, DPR);
-    ctx.clearRect(0, 0, cssW, H);
+    ctx.clearRect(0, 0, cssW, cssH);
 
-    const totalGap = GROUP_GAP * (N - 1);
-    const groupW   = (cssW - totalGap) / N;
-    const barW     = (groupW - BAR_GAP * (BARS - 1)) / BARS;
-    lastGroupW = groupW;
-    lastBarW   = barW;
+    /* Compute group width so bars fill exactly the canvas width */
+    const totalGaps = GRP_GAP * (N - 1);
+    gW = (cssW - totalGaps) / N;
+    const bW = Math.max(1, (gW - BAR_GAP * (N_BARS - 1)) / N_BARS);
 
-    DISPLAY.forEach((slot, gi) => {
-      const total = slot.reduce((a, b) => a + b, 0) || 1;
-      const gx    = gi * (groupW + GROUP_GAP);
+    const ni = nowIdx();
 
-      // Draw the 4 bars side-by-side, each based on its % of total
+    DISP.forEach((slot, gi) => {
+      const total = slot.reduce((a,b)=>a+b, 0) || 1;
+      const gx    = gi * (gW + GRP_GAP);
+
+      /* Draw 4 bars side-by-side from bottom */
       slot.forEach((val, li) => {
-        const bh = Math.max(4, Math.round(val / total * H * 0.92));
-        const bx = gx + li * (barW + BAR_GAP);
-        const by = H - bh;
+        const bh = Math.max(5, Math.round(val / total * cssH * 0.94));
+        const bx = gx + li * (bW + BAR_GAP);
+        const by = cssH - bh;
         ctx.fillStyle = COLORS[li];
-        roundTop(ctx, bx, by, barW, bh, RADIUS);
+        roundedTop(ctx, bx, by, bW, bh, R);
         ctx.fill();
       });
 
-      // Current-time orange outline box
-      if (gi === nowDisplay) {
+      /* Highlight current-time group with an orange rounded outline */
+      if(gi === ni){
         ctx.save();
-        ctx.strokeStyle = 'rgba(249,115,22,0.85)';
+        ctx.strokeStyle = '#f97316';
         ctx.lineWidth   = 2;
         ctx.lineJoin    = 'round';
-        const pad = 3;
-        ctx.strokeRect(gx - pad, pad, groupW + pad * 2, H - pad * 2);
+        const pad = 2;
+        const rx  = gx - pad;
+        const ry  = pad;
+        const rw  = gW + pad*2;
+        const rh  = cssH - pad*2;
+        const rr  = 5;
+        ctx.beginPath();
+        ctx.moveTo(rx+rr, ry);
+        ctx.lineTo(rx+rw-rr, ry);
+        ctx.arcTo(rx+rw, ry,   rx+rw, ry+rr,   rr);
+        ctx.lineTo(rx+rw, ry+rh-rr);
+        ctx.arcTo(rx+rw, ry+rh, rx+rw-rr, ry+rh, rr);
+        ctx.lineTo(rx+rr, ry+rh);
+        ctx.arcTo(rx,     ry+rh, rx,       ry+rh-rr, rr);
+        ctx.lineTo(rx,    ry+rr);
+        ctx.arcTo(rx,     ry,    rx+rr,    ry,    rr);
+        ctx.closePath();
+        ctx.stroke();
         ctx.restore();
       }
     });
   }
 
-  // Hit-test: which group index is under mouse x?
-  function groupAt(mx) {
-    const groupW = lastGroupW;
-    const gi = Math.floor(mx / (groupW + GROUP_GAP));
-    return (gi >= 0 && gi < N) ? gi : -1;
+  /* Build tooltip text for slot gi */
+  function tipText(gi){
+    const now   = new Date();
+    const hour  = (gi + 6) % 24;
+    const isNow = gi === nowIdx();
+    const hStr  = hour.toString().padStart(2,'0');
+    const mStr  = isNow ? now.getMinutes().toString().padStart(2,'0') : '00';
+    const slot  = DISP[gi];
+    const total = slot.reduce((a,b)=>a+b,0)||1;
+    const mi    = slot.indexOf(Math.max(...slot));
+    const pct   = Math.round(slot[mi]/total*100);
+    return `${hStr}:${mStr} · ${pct}% ${NAMES[mi]}`;
   }
 
-  canvas.addEventListener('mousemove', function(e) {
-    const rect = canvas.getBoundingClientRect();
-    const mx   = e.clientX - rect.left;
-    const gi   = groupAt(mx);
-    if (gi < 0) { tip.style.opacity = '0'; return; }
+  /* Pin tooltip above the given slot */
+  function pinTip(gi){
+    tip.textContent   = tipText(gi);
+    tip.style.opacity = '1';
+    requestAnimationFrame(()=>{
+      const cssW = wrap.clientWidth;
+      const cx   = gi * (gW + GRP_GAP) + gW / 2;
+      const tw   = tip.offsetWidth;
+      tip.style.left = Math.min(Math.max(cx - tw/2, 0), cssW - tw) + 'px';
+      tip.style.top  = '0px';
+    });
+  }
 
-    const hour    = (gi + 6) % 24;
-    const hourStr = hour.toString().padStart(2, '0') + ':00';
-    const slot    = DISPLAY[gi];
-    const total   = slot.reduce((a, b) => a + b, 0) || 1;
-    const maxIdx  = slot.indexOf(Math.max(...slot));
-    const pct     = Math.round(slot[maxIdx] / total * 100);
+  let hovering = false;
 
-    tip.textContent     = `${hourStr} · ${pct}% ${LAYER_NAMES[maxIdx]}`;
-    tip.style.opacity   = '1';
-
-    const cssW  = wrap.offsetWidth;
-    const tipW  = tip.offsetWidth;
-    const cx    = gi * (lastGroupW + GROUP_GAP) + lastGroupW / 2;
-    const left  = Math.min(Math.max(cx - tipW / 2, 0), cssW - tipW);
-    tip.style.left = left + 'px';
-    tip.style.top  = '-36px';
+  canvas.addEventListener('mousemove', e => {
+    hovering = true;
+    const mx = e.clientX - canvas.getBoundingClientRect().left;
+    const gi = Math.min(N-1, Math.max(0, Math.floor(mx / (gW + GRP_GAP))));
+    pinTip(gi);
   });
 
-  canvas.addEventListener('mouseleave', () => { tip.style.opacity = '0'; });
+  canvas.addEventListener('mouseleave', () => {
+    hovering = false;
+    pinTip(nowIdx());
+  });
 
-  draw();
-  window.addEventListener('resize', draw);
-})();
-
-/* ======================================================
-   AI SUGGESTIONS
-====================================================== */
-function renderSuggestions(state){
-  const list = SUGGESTIONS[state]||SUGGESTIONS.good;
-  document.getElementById('suggestions-list').innerHTML = list.map(s=>`
-    <div class="sug-item">
-      <div class="sug-icon"><i class="${s.icon}"></i></div>
-      <div class="sug-body">
-        <div class="sug-row1">
-          <span class="sug-name">${s.name}</span>
-          <span class="sug-match">${s.match}% match</span>
-        </div>
-        <div class="sug-desc">${s.desc}</div>
-        <div class="sug-cat">${s.cat}</div>
-      </div>
-    </div>
-  `).join('');
-}
-
-/* ======================================================
-   ENERGY SLIDER + DYNAMIC STATES
-====================================================== */
-function getState(val){
-  if(val>=65) return 'high';
-  if(val>=40) return 'good';
-  if(val>=15) return 'low';
-  return 'rest';
-}
-
-function applyEnergy(val){
-  const state = getState(val);
-  const cfg   = STATES[state];
-  const pct   = val+'%';
-
-  // Progress bar
-  const fill = document.getElementById('energy-fill');
-  fill.style.width      = pct;
-  fill.style.background = cfg.fillColor;
-
-  // Slider gradient
-  const slider = document.getElementById('energy-slider');
-  slider.style.background = `linear-gradient(90deg, ${cfg.fillColor} ${pct}, rgba(0,0,0,0.1) ${pct})`;
-
-  // Label & %
-  const lbl = document.getElementById('energy-label');
-  const pctEl= document.getElementById('energy-pct');
-  lbl.textContent  = cfg.label;
-  lbl.style.color  = cfg.labelColor;
-  pctEl.textContent= pct;
-  pctEl.style.color= cfg.pctColor;
-
-  // Card background
-  document.getElementById('energy-card').style.background = cfg.cardBg;
-
-  // Mode icon
-  document.getElementById('energy-mode-icon').className = cfg.modeIcon;
-
-  // AI suggestions
-  renderSuggestions(state);
-}
-
-const slider = document.getElementById('energy-slider');
-slider.addEventListener('input', ()=>applyEnergy(+slider.value));
-
-// Boot with animated fill
-setTimeout(()=>{
-  applyEnergy(72);
-  const fill = document.getElementById('energy-fill');
-  fill.style.transition = 'width 1s cubic-bezier(0.4,0,0.2,1), background 0.5s ease';
-}, 120);
-
-/* ======================================================
-   COINS COUNTER ANIMATION
-====================================================== */
-(function(){
-  const el = document.getElementById('coins-num');
-  let start=null;
-  const target=2847, dur=1300;
-  function step(ts){
-    if(!start) start=ts;
-    const p=Math.min((ts-start)/dur,1);
-    const e=1-Math.pow(1-p,3);
-    el.textContent=Math.round(e*target).toLocaleString();
-    if(p<1) requestAnimationFrame(step);
+  function drawAndPin(){
+    draw();
+    requestAnimationFrame(()=>{
+      if(!hovering) pinTip(nowIdx());
+    });
   }
-  requestAnimationFrame(step);
+
+  /* Initial draw — wait one frame so wrap has laid out */
+  requestAnimationFrame(drawAndPin);
+  window.addEventListener('resize', drawAndPin);
+
+  /* Update tooltip every minute to keep minutes accurate */
+  setInterval(()=>{ if(!hovering) pinTip(nowIdx()); }, 60000);
 })();
 
-/* ======================================================
+/* ================================================================
    MODAL
-====================================================== */
+================================================================ */
 const overlay = document.getElementById('modal-overlay');
-document.getElementById('open-modal').onclick  = ()=>overlay.classList.add('open');
-document.getElementById('close-modal').onclick  = ()=>overlay.classList.remove('open');
-overlay.addEventListener('click', e=>{ if(e.target===overlay) overlay.classList.remove('open'); });
+document.getElementById('open-modal').onclick   = () => overlay.classList.add('open');
+document.getElementById('close-modal').onclick  = () => overlay.classList.remove('open');
+overlay.addEventListener('click', e => { if(e.target===overlay) overlay.classList.remove('open'); });
 
-document.getElementById('submit-task').onclick = ()=>{
+document.getElementById('submit-task').onclick = () => {
   const name = document.getElementById('new-name').value.trim();
   if(!name){ document.getElementById('new-name').focus(); return; }
   tasks.push({
-    id: Date.now(),
-    name,
-    dur:  document.getElementById('new-dur').value.trim()||'—',
-    cat:  document.getElementById('new-cat').value,
+    id: Date.now(), name,
+    dur:    document.getElementById('new-dur').value.trim() || '—',
+    cat:    document.getElementById('new-cat').value,
     energy: +document.getElementById('new-energy').value,
     done: false, ai: false,
   });
